@@ -1,0 +1,298 @@
+{
+  "version": 1,
+  "name": "Cadence community",
+  "author": "Serendeep",
+  "profile": "https://github.com/Serendeep",
+  "entries": [
+    {
+      "release": "1.0.0",
+      "description": "Eight short scrambles for planning a white cross. Work up from two turns to five.",
+      "pack": {
+        "version": 1,
+        "id": "cross-ladder",
+        "kind": "puzzle",
+        "event": "333",
+        "title": "Cross ladder",
+        "scrambles": [
+          "F R",
+          "L2 B'",
+          "R F2 L",
+          "B L2 F'",
+          "F2 L R B'",
+          "R B L' F2",
+          "F R2 U L' B",
+          "B L2 U' R F2"
+        ]
+      }
+    },
+    {
+      "release": "1.0.0",
+      "description": "Warm up with three short 2×2 scrambles.",
+      "pack": {
+        "version": 1,
+        "kind": "puzzle",
+        "id": "pocket",
+        "title": "Pocket cube warmup",
+        "event": "222",
+        "scrambles": [
+          "R U2 F' R2 U",
+          "U' F R U2 R'",
+          "F2 U R' U F"
+        ]
+      }
+    },
+    {
+      "release": "1.0.0",
+      "description": "A graphite theme with a sea-green accent.",
+      "pack": {
+        "version": 1,
+        "kind": "theme",
+        "id": "tide",
+        "title": "Tide",
+        "base": "graphite",
+        "accent": "#55d9ca"
+      }
+    },
+    {
+      "release": "1.0.0",
+      "description": "Play Setup on a solved Clock and count the hands that move together on the second turn.",
+      "pack": {
+        "version": 2,
+        "id": "clock-alignment",
+        "event": "clock",
+        "title": "Clock alignment",
+        "lessons": [
+          {
+            "id": "track",
+            "title": "Follow a group of dials",
+            "setup": "ALL2+ UR3-",
+            "alg": "UR3+ ALL2-",
+            "steps": [
+              "Play Setup on a solved Clock and count the hands that move together on the second turn.",
+              "Step through Algorithm. Pause after UR3+ to check that the front hands align.",
+              "Predict the final turn, then compare your Clock with Result."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "release": "1.0.0",
+      "description": "Play Setup from solved. Watch the corner that leaves the bottom layer.",
+      "pack": {
+        "version": 2,
+        "id": "corner-return",
+        "event": "333",
+        "title": "Corner return",
+        "states": {
+          "lifted": "R U' R'"
+        },
+        "lessons": [
+          {
+            "id": "trace",
+            "title": "Trace the corner",
+            "state": "lifted",
+            "steps": [
+              "Play Setup from solved. Watch the corner that leaves the bottom layer.",
+              "Switch to Position. Match the two side colours to its slot."
+            ]
+          },
+          {
+            "id": "insert",
+            "title": "Return the corner",
+            "state": "lifted",
+            "alg": "R U R'",
+            "steps": [
+              "Start in the same position. Predict where the corner will go after the first turn.",
+              "Play the algorithm and compare with Result. Hide the moves and try it yourself."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "release": "1.0.0",
+      "description": "Tell two one-sticker cases apart on 2×2.",
+      "screenshot": "ortega-faces.png",
+      "pack": {
+        "version": 2,
+        "id": "ortega-faces",
+        "event": "222",
+        "title": "Ortega face recognition",
+        "lessons": [
+          {
+            "id": "sune",
+            "title": "One top sticker",
+            "alg": "R U R' U R U2 R'",
+            "steps": [
+              "Find the one corner with its top colour already facing up. Note its position.",
+              "Check the front stickers of the other corners. Predict which way they need to turn.",
+              "Play the sequence. Check both opposite faces, then repeat without looking at the moves."
+            ]
+          },
+          {
+            "id": "reverse",
+            "title": "Reverse the twist",
+            "alg": "R U2 R' U' R U' R'",
+            "steps": [
+              "Compare the top colour on the side stickers with the first case.",
+              "Identify the direction of the twist before playing. This sequence reverses the first algorithm.",
+              "Switch between the two positions and name the case before starting."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "release": "1.0.0",
+      "description": "Insert from either side while following the next edge.",
+      "screenshot": "pair-tracking.png",
+      "pack": {
+        "version": 2,
+        "id": "pair-tracking",
+        "event": "333",
+        "title": "Track an F2L pair",
+        "lessons": [
+          {
+            "id": "right",
+            "title": "Right slot",
+            "setup": "R U' R'",
+            "alg": "R U R'",
+            "steps": [
+              "Hold the empty slot at front right. Find its corner and edge in the top layer.",
+              "Predict where both pieces will go after R. Step through the moves to check.",
+              "Reset the position. Watch a different top edge while you insert the pair from memory."
+            ]
+          },
+          {
+            "id": "left",
+            "title": "Left slot",
+            "setup": "L' U L",
+            "alg": "L' U' L",
+            "steps": [
+              "Find the matching pair for the front left slot.",
+              "Predict the direction of the U turn before playing the moves.",
+              "Alternate the two inserts. Aim to keep sight of another edge through each insertion."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "release": "1.0.0",
+      "description": "Follow the setup. Locate the gaps on both sides of the top layer.",
+      "pack": {
+        "version": 2,
+        "id": "square-one-slice",
+        "event": "sq1",
+        "title": "Square-1 slice",
+        "lessons": [
+          {
+            "id": "restore",
+            "title": "Find the cut",
+            "setup": "/ (-1, 0)",
+            "alg": "(1, 0) /",
+            "steps": [
+              "Follow the setup. Locate the gaps on both sides of the top layer.",
+              "Move the top by one unit and check that the slice can turn freely.",
+              "Finish the slash and compare the outlines of the two layers."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "release": "1.0.0",
+      "description": "Choose a pin setting and a wheel. Point to every hand you think the wheel will move.",
+      "pack": {
+        "version": 1,
+        "id": "dial-tracking",
+        "event": "clock",
+        "title": "Clock dial tracking",
+        "lessons": [
+          {
+            "id": "predict",
+            "title": "Predict a linked turn",
+            "steps": [
+              "Choose a pin setting and a wheel. Point to every hand you think the wheel will move.",
+              "Turn the wheel one mark and compare your prediction with the result. Undo the turn.",
+              "Change just one pin and predict which hands will move this time."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "release": "1.0.0",
+      "description": "Find two touching corners that match on two faces. If there is no pair, try one turn to make one.",
+      "pack": {
+        "version": 1,
+        "id": "first-layer",
+        "event": "222",
+        "title": "Plan a 2×2 layer",
+        "lessons": [
+          {
+            "id": "bar",
+            "title": "Spot a matching bar",
+            "steps": [
+              "Find two touching corners that match on two faces. If there is no pair, try one turn to make one.",
+              "Hold the pair at the bottom. Find the corner that belongs next to it using both visible colours.",
+              "Insert the corner. Check the sides of the layer and repeat with a different starting colour."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "release": "1.0.0",
+      "description": "Solve slowly. When you pause, name the piece you were looking for.",
+      "pack": {
+        "version": 1,
+        "id": "quiet-hands",
+        "event": "333",
+        "title": "Quiet hands",
+        "lessons": [
+          {
+            "id": "pause",
+            "title": "Find the pause",
+            "steps": [
+              "Solve slowly. When you pause, name the piece you were looking for.",
+              "Repeat the scramble. Find that piece before you reach the pause.",
+              "Try once more at a steady pace. Write down what helped."
+            ]
+          },
+          {
+            "id": "look-ahead",
+            "title": "Look one pair ahead",
+            "steps": [
+              "Start with a solved cross. Choose a corner and edge you can insert without watching your hands.",
+              "While you insert the pair, track one other corner. Stop turning and point to it.",
+              "Repeat at a pace where you can find that corner on three consecutive attempts."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "release": "1.0.0",
+      "description": "Hold the puzzle with one tip pointing up. Inspect all four tips, including the one at the back.",
+      "pack": {
+        "version": 1,
+        "id": "tip-check",
+        "event": "pyram",
+        "title": "Pyraminx tip check",
+        "lessons": [
+          {
+            "id": "inspect",
+            "title": "Remember the hidden tip",
+            "steps": [
+              "Hold the puzzle with one tip pointing up. Inspect all four tips, including the one at the back.",
+              "Name the tips that need a turn and put the puzzle down in the same orientation.",
+              "Pick it up and align those tips from memory. Check each tip against its neighbours."
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
