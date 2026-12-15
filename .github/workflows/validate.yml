@@ -1,4 +1,4 @@
-name: Check lesson packs
+name: Check extension library
 on: [push, pull_request]
 permissions:
   contents: read
@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Serendeep/cadence
-          ref: 05de8c5cac1b9d34293b1e2175ebfa5b90ed2792 # interactive pack importer
+          ref: 79ced8e6e69e3a0999c09d1c6c4b5c739a9754bc # Cadence v0.4.0
           path: cadence
           sparse-checkout: src/lib
           persist-credentials: false
@@ -20,4 +20,5 @@ jobs:
         with:
           node-version: 24
       - run: mkdir -p cadence/.deps && npm install --prefix cadence/.deps --ignore-scripts --no-save cubing@0.66.1 && mv cadence/.deps/node_modules cadence/node_modules
+      - run: node build.mjs --check
       - run: node validate.mjs cadence

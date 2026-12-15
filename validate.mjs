@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs'
 import { strict as assert } from 'node:assert'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -8,15 +8,18 @@ import { stripTypeScriptTypes } from 'node:module'
 const root = resolve(process.argv[2] ?? '../cadence')
 const dir = mkdtempSync(join(root, '.pack-check-'))
 try {
-  for (const name of ['events', 'lessons', 'packMoves']) {
+  for (const name of ['events', 'lessons', 'packMoves', 'extensions']) {
     const source = readFileSync(join(root, 'src/lib', name + '.ts'), 'utf8')
-    writeFileSync(join(dir, name + '.mjs'), stripTypeScriptTypes(source).replaceAll(/from '\.\/(events|lessons)'/g, "from './$1.mjs'"))
+    writeFileSync(join(dir, name + '.mjs'), stripTypeScriptTypes(source).replaceAll("'./packMoves'", "'./packMoves.mjs'").replaceAll(/from '\.\/(events|lessons)'/g, "from './$1.mjs'"))
   }
   const { validatePack } = await import(pathToFileURL(join(dir, 'packMoves.mjs')))
+  const { validateExtension } = await import(pathToFileURL(join(dir, 'extensions.mjs')))
+  const library = JSON.parse(readFileSync('library.json', 'utf8'))
+  for (const { pack } of library.entries) await validateExtension(JSON.stringify(pack))
   const ids = new Set()
   for (const [folder, version] of [['packs', 1], ['interactive', 2]]) {
+    if (!existsSync(folder)) continue
     const files = readdirSync(folder)
-    assert(files.length > 0)
     for (const file of files) {
       console.log('Checking', file)
       const pack = await validatePack(readFileSync(join(folder, file), 'utf8'))
