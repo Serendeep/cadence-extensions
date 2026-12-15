@@ -1,0 +1,22 @@
+name: Check lesson packs
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Serendeep/cadence
+          ref: 13d7b04c051099b7e6b072abd9a3d38a8fa703d4 # v0.2.0
+          path: cadence
+          sparse-checkout: src/lib
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node validate.mjs cadence
