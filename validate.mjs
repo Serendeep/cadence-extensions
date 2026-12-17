@@ -8,14 +8,19 @@ import { stripTypeScriptTypes } from 'node:module'
 const root = resolve(process.argv[2] ?? '../cadence')
 const dir = mkdtempSync(join(root, '.pack-check-'))
 try {
-  for (const name of ['events', 'lessons', 'packMoves', 'extensions']) {
+  for (const name of ['events', 'lessons', 'packMoves', 'themes', 'extensions']) {
     const source = readFileSync(join(root, 'src/lib', name + '.ts'), 'utf8')
-    writeFileSync(join(dir, name + '.mjs'), stripTypeScriptTypes(source).replaceAll("'./packMoves'", "'./packMoves.mjs'").replaceAll(/from '\.\/(events|lessons)'/g, "from './$1.mjs'"))
+    writeFileSync(join(dir, name + '.mjs'), stripTypeScriptTypes(source).replaceAll("'./packMoves'", "'./packMoves.mjs'").replaceAll(/from '\.\/(events|lessons|themes)'/g, "from './$1.mjs'"))
   }
   const { validatePack } = await import(pathToFileURL(join(dir, 'packMoves.mjs')))
   const { validateExtension } = await import(pathToFileURL(join(dir, 'extensions.mjs')))
   const library = JSON.parse(readFileSync('library.json', 'utf8'))
   for (const { pack } of library.entries) await validateExtension(JSON.stringify(pack))
+  if (existsSync('extras')) for (const file of readdirSync('extras')) {
+    if (!file.endsWith('.json')) continue
+    const item = await validateExtension(readFileSync(join('extras', file), 'utf8'))
+    assert.equal(file, item.id + '.json', 'Use the extension ID as the filename')
+  }
   const ids = new Set()
   for (const [folder, version] of [['packs', 1], ['interactive', 2]]) {
     if (!existsSync(folder)) continue

@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Serendeep/cadence
-          ref: 79ced8e6e69e3a0999c09d1c6c4b5c739a9754bc # Cadence v0.4.0
+          ref: dff0a4b9cb3e7edc3b559d49f4bfa62fd57b3ab4 # Cadence theme editor
           path: cadence
           sparse-checkout: src/lib
           persist-credentials: false

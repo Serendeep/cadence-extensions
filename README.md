@@ -23,6 +23,10 @@ For a one-file collection, **Create a library** in Cadence exports selected inst
 - [Pocket cube warmup](extras/pocket.json) provides three short scrambles.
 - [Tide](extras/tide.json) applies a dark theme with a sea-green accent.
 
+## Editor themes
+
+[Mocha](extras/mocha.json) is a full theme exported from the Cadence theme editor. It includes the palette, timer font, weight, size and six sticker colours. Import it from **Extensions → Add or share**. It stays outside the starter collection so older clients can read the entire library. To include it in your fork, add an entry for `extras/mocha.json` in `collection.json` and rebuild.
+
 ## Text lessons
 
 | Puzzle | Lesson pack | What you practise |
